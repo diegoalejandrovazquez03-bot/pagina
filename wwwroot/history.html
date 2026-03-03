@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Datos Procesados</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="theme-toggle-container">
+            <button id="theme-toggle"><i class="fas fa-moon"></i> Modo Oscuro</button>
+        </div>
+        <h1>Historial de Datos Procesados</h1>
+        <p>Aquí puedes ver los conjuntos de números que has analizado.</p>
+    </header>
+    <main>
+        <section id="history-section">
+            <div id="processed-data-history-list">
+                <p class="text-muted">Cargando historial...</p>
+            </div>
+            <div class="button-group" style="justify-content: center; margin-top: 2rem;">
+                <button id="clear-history-btn" class="secondary-button">Limpiar Historial</button>
+                <button id="back-to-main-btn">Volver a la Página Principal</button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Análisis Estadístico Pro - Herramienta de Aprendizaje</p>
+    </footer>
+    <script src="history.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Estadístico y Probabilidad</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="theme-toggle-container">
+            <button id="theme-toggle"><i class="fas fa-moon"></i> Modo Oscuro</button>
+        </div>
+        <h1>Probabilidad y Estadística</h1>
+        <p>Herramienta Interactiva de Análisis de Datos</p>
+    </header>
+    <main>
+        <section id="data-input">
+            <h2><i class="fas fa-input"></i> Ingreso de Datos</h2>
+            <p>Ingresa al menos 20 números para realizar el análisis estadístico completo.</p>
+            <textarea id="data-input-field" rows="5" placeholder="Ejemplo: 10, 22, 15, 30..."></textarea>
+            <div class="button-group">
+                <button id="generate-data-btn">Generar 20 Datos</button>
+                <button id="process-data-btn">Procesar Todo</button>
+                <button id="view-history-btn" class="secondary-button">Ver Historial</button>
+            </div>
+            <p id="data-error-message" class="error"></p>
+            <div id="processed-data-output"></div>
+        </section>
+
+        <section id="statistics-output">
+            <h2>Resultados Descriptivos</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <strong>Media</strong>
+                    <span id="mean">-</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Mediana</strong>
+                    <span id="median">-</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Moda</strong>
+                    <span id="mode">-</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Mínimo</strong>
+                    <span id="min">-</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Máximo</strong>
+                    <span id="max">-</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Rango</strong>
+                    <span id="range">-</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Varianza</strong>
+                    <span id="variance">-</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Desv. Estándar</strong>
+                    <span id="std-dev">-</span>
+                </div>
+                <div class="stat-card">
+                    <strong>Coef. Variación</strong>
+                    <span id="cv">-</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="hero-interpretation" class="output-box" style="border-left: 10px solid var(--iron-gold); background: var(--bg-card);">
+            <h2><i class="fas fa-mask"></i> Análisis de la Misión</h2>
+            <div id="interpretation-text" style="font-size: 1.1rem; font-style: italic;">
+                Procesa los datos para recibir un informe de Stark Industries...
+            </div>
+            <button id="copy-report-btn" style="margin-top: 1rem; background: var(--iron-gold); color: var(--iron-red);">
+                <i class="fas fa-copy"></i> Copiar Informe de Misión
+            </button>
+        </section>
+
+        <section id="frequency-table-output">
+            <h2>Tabla de Frecuencias</h2>
+            <div class="table-container">
+                <table id="frequency-table">
+                    <thead>
+                        <tr>
+                            <th>Clase (Intervalo)</th>
+                            <th>fi (Absoluta)</th>
+                            <th>fr (Relativa)</th>
+                            <th>Fi (Acumulada)</th>
+                            <th>Fr (Relativa Acum.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="charts-output">
+            <h2>Visualización Gráfica</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Histograma de Frecuencias</h3>
+                    <canvas id="histogram-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Polígono de Frecuencias</h3>
+                    <canvas id="frequency-polygon-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Ojiva (Frec. Acumulada)</h3>
+                    <canvas id="ogive-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Diagrama de Pareto</h3>
+                    <canvas id="pareto-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="set-operations">
+            <h2>Operaciones de Conjuntos</h2>
+            <div class="input-row">
+                <label for="setA">Conjunto A:</label>
+                <input type="text" id="setA" value="1,2,3,4,5" placeholder="1, 2, 3...">
+            </div>
+            <div class="input-row">
+                <label for="setB">Conjunto B:</label>
+                <input type="text" id="setB" value="4,5,6,7" placeholder="4, 5, 6...">
+            </div>
+            <button id="perform-set-operations">Calcular Operaciones</button>
+            <div id="set-operations-output" class="output-box"></div>
+        </section>
+
+        <section id="probability">
+            <h2>Probabilidad y Regla Multiplicativa</h2>
+            <div class="input-row">
+                <label for="probA">P(A):</label>
+                <input type="number" id="probA" value="0.5" step="0.01" min="0" max="1">
+            </div>
+            <div class="input-row">
+                <label for="probB">P(B):</label>
+                <input type="number" id="probB" value="0.4" step="0.01" min="0" max="1">
+            </div>
+            <button id="calculate-probability">Calcular P(A ∩ B)</button>
+            <div id="probability-output" class="output-box"></div>
+        </section>
+
+        <section id="tree-diagram">
+            <h2><i class="fas fa-network-wired"></i> Simulador de Árbol Personalizado</h2>
+            <p class="description">Define tus propios niveles y opciones. Formato: <b>Nombre (Opción 1, Opción 2)</b>. Pon cada nivel en una línea nueva.</p>
+            
+            <div class="input-row">
+                <textarea id="custom-tree-input" rows="4" placeholder="Ejemplo:&#10;Moneda 1 (Cara, Cruz)&#10;Moneda 2 (Cara, Cruz)">Moneda 1 (Cara, Cruz)
+Moneda 2 (Cara, Cruz)</textarea>
+            </div>
+
+            <div class="button-group">
+                <button id="generate-tree-btn" style="background: var(--spidey-blue);">Generar Mapa Táctico</button>
+                <button id="simulate-path-btn" style="background: var(--iron-gold); color: var(--iron-red);">
+                    <i class="fas fa-dice"></i> Simular Destino
+                </button>
+            </div>
+
+            <div id="tree-diagram-output" class="output-box" style="font-family: 'Courier New', monospace; white-space: pre; background: #000; color: #0f0; border: 2px solid var(--iron-gold); overflow-x: auto; min-height: 200px;">
+                [SISTEMA LISTO PARA TU CONFIGURACIÓN...]
+            </div>
+            <div id="simulation-result" style="margin-top: 1rem; font-weight: 700; color: var(--primary); text-align: center;"></div>
+        </section>
+
+        <section id="song-rating" class="small-section" style="max-width: 600px; border: 2px solid var(--spidey-blue);">
+            <h3><i class="fas fa-headphones-alt"></i> Stark Audio Analysis</h3>
+            <p class="description">Escribe tu canción y describe tu propio estilo musical.</p>
+            
+            <div class="input-row">
+                <input type="text" id="favorite-song" placeholder="Nombre de la canción o artista...">
+            </div>
+            <div class="input-row">
+                <input type="text" id="custom-song-style" placeholder="Define tu estilo (ej: Rock Pesado, Pop Galáctico, Trap...)">
+            </div>
+
+            <button id="rate-song-btn" style="width: 100%; background: linear-gradient(to right, var(--iron-red), var(--spidey-blue));">
+                <i class="fas fa-microchip"></i> Iniciar Escaneo de Audio
+            </button>
+
+            <div id="audio-visualizer" style="display: none; height: 40px; align-items: flex-end; justify-content: center; gap: 3px; margin: 1.5rem 0;">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+
+            <div id="song-result" class="output-box" style="min-height: 80px; text-align: center; border-left: 5px solid var(--iron-gold);">
+                [SISTEMA DE AUDIO EN ESPERA]
+            </div>
+
+            <div id="rating-history" style="margin-top: 1rem; font-size: 0.8rem; text-align: left; opacity: 0.8;">
+                <strong>Recientes:</strong> <span id="recent-ratings">Ninguna</span>
+            </div>
+        </section>
+    </main>
+    <section class="action-footer" style="text-align: center; padding: 2rem 1rem 3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+        <button id="clear-all-btn" style="background-color: var(--primary); color: white; padding: 1rem 2rem; border-radius: 1rem; font-size: 1.1rem; font-weight: 700;">
+            <i class="fas fa-undo"></i> Limpiar y Reiniciar
+        </button>
+        <button id="share-page-btn" style="background-color: var(--iron-gold); color: var(--iron-red); padding: 1rem 2rem; border-radius: 1rem; font-size: 1.1rem; font-weight: 700;">
+            <i class="fas fa-share-alt"></i> Compartir Página
+        </button>
+    </section>
+    <footer>
+        <p>&copy; 2026 Análisis Estadístico Pro - Herramienta de Aprendizaje</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
